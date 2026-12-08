@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Open the storybook and join Sunny the Bunny on her first sleepaway camp adventure.">
+<meta name="description" content="Explore Sunny the Bunny Goes to Camp, the 2020 picture book by Jace Higgins and Paige Bekish and its playable adaptation by Jaycee Dally.">
 <meta name="theme-color" content="#233e31">
 <title>Sunny the Bunny Goes to Camp</title>
 <style>
@@ -17,6 +17,13 @@ main{width:min(100%,68rem)}
 .cover img,.illustration{display:block;width:100%;height:auto}
 .cover span,.actions a{font:bold .93rem/1.3 system-ui,sans-serif}
 .cover span{display:block;padding-top:.8rem}
+.cover .cover-credit{padding-top:.55rem;font:1rem/1.35 Georgia,serif}
+.book-format{margin:0 0 1rem;font:bold .85rem/1.3 system-ui,sans-serif;color:#694a37}
+.adaptation{margin-top:1.5rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.adaptation h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+figure{margin:0 0 1.25rem;text-align:center}
+figcaption{font-size:.85rem;color:#694a37}
+.illustration{margin-bottom:.5rem!important}
 .spread{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 0 -3px #d8bc90,0 18px 0 -8px #a87956,0 28px 50px #14261c;background:var(--paper)}
 .page{padding:clamp(1.2rem,4vw,3.2rem);min-width:0}
 .page:first-child{background:linear-gradient(90deg,transparent 93%,#ead5af);border-right:1px solid var(--line)}
@@ -40,21 +47,30 @@ a:focus-visible{outline:3px solid #bf653d;outline-offset:4px}
 <main>
   <a class="cover" id="cover" href="#storybook">
     <img src="pages/p05.jpg" alt="Sunny the Bunny Goes to Camp, by Jace Higgins and Paige Bekish">
+    <span class="cover-credit">A picture book by Jace Higgins &amp; Paige Bekish</span>
     <span>Open the storybook →</span>
   </a>
   <div class="spread" id="storybook">
     <section class="page" aria-labelledby="story-title">
-      <img class="illustration" src="pages/p05.jpg" alt="Cover illustration from the original picture book">
       <h1 id="story-title" tabindex="-1">Sunny the Bunny Goes to Camp</h1>
+      <p class="book-format">Picture book · 2020</p>
+      <figure>
+        <img class="illustration" src="pages/p07.jpg" alt="An illustrated page from Sunny’s preparations for camp">
+        <figcaption>From the original picture book</figcaption>
+      </figure>
       <p>Sunny is about to leave for her first sleepaway camp, and she’s already wondering how much she’ll miss home. Then come new friends, campfire nights, a zip-line, and a chance to sing onstage.</p>
-      <p>Follow Sunny through ten playable chapters. Read the picture-book pages along the way and see how many camp friends you can meet.</p>
+
     </section>
     <section class="page" aria-labelledby="authors">
       <h2 id="authors">Meet the authors</h2>
       <p>Jace Higgins and Paige Bekish co-wrote <em>Sunny the Bunny Goes to Camp</em>, a picture book published in 2020 by Greenleaf Book Group Press.</p>
-      <p>They tell the story from Sunny’s point of view, from saying goodbye to Mom and Dad to finding her place among the other campers.</p>
-      <p><a href="https://www.netgalley.com/catalog/book/191356">See the original book listing</a></p>
-      <p class="credit">Game adaptation by Jaycee Dally.</p>
+      <p>Their story follows a first-time camper through the small moments of leaving home, trying something unfamiliar, and making friends.</p>
+      <p><a href="https://www.netgalley.com/catalog/book/191356">Explore the original book</a></p>
+      <section class="adaptation" aria-labelledby="adaptation-title">
+        <h2 id="adaptation-title">From page to play</h2>
+        <p>The original illustrations carry over into the game. Read a page, then hop into the scene as Sunny. Pack for camp, find Cabin 5, and take the stage yourself across ten playable chapters.</p>
+        <p class="credit">Game adaptation by Jaycee Dally.</p>
+      </section>
       <div class="actions">
         <a class="play" href="play.html">Play the game →</a>
         <a id="close-book" href="#cover" hidden>Close the book</a>
