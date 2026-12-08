@@ -721,7 +721,9 @@ $('#menuBtn').onclick=()=>{au();showTitle();};
 
 /* ---------- input ---------- */
 const KEYMAP={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',' ':'jump',ArrowUp:'jump',w:'jump',W:'jump'};
-addEventListener('keydown',e=>{const k=e.key;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(k)&&!(e.target.closest&&e.target.closest('input')))e.preventDefault();au();
+addEventListener('keydown',e=>{const k=e.key;
+ if((mode==='title'||mode==='dialog')&&(k==='Tab'||e.target.closest?.('a, button, input')))return;
+ if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(k))e.preventDefault();au();
  if(mode==='dialog'){if((k===' '||k==='Enter')&&!e.repeat)closeCard();return;}
  if(mode==='title'){if((k===' '||k==='Enter')&&!e.repeat)(saveD.ch>0?$('#contBtn'):$('#startBtn')).click();return;}
  const m=KEYMAP[k];if(m){K[m]=1;if(m==='jump'&&!e.repeat)K.jumpPress=1;}
