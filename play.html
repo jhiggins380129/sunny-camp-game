@@ -764,7 +764,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;
   updEnts(dt);updCam(dt);updBubs();if(T>toastT)$('#toast').classList.remove('on');}catch(err){console.error(err);}
  renderer.render(scene,camera);requestAnimationFrame(frame);}
 function boot(){resize();renderCrew();showTitle();requestAnimationFrame(frame);}
-let booted=false;const go=()=>{if(!booted){booted=true;boot();}};
+let booted=false;const go=()=>{if(!booted){booted=true;boot();if(new URLSearchParams(location.search).get('start')==='1')startGame();}};
 (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('40px Chewy'),document.fonts.ready]):Promise.resolve()).then(go,go);setTimeout(go,2500);
 window.__game={get cnt(){return cnt},startChapter,defaultParty,party,K,P1,get mode(){return mode},closeCard,actors,swapTo,get cur(){return cur}};
 }
