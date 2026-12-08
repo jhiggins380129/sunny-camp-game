@@ -101,13 +101,20 @@ button.go:hover{background:#e84a5d}
 @media (max-width:800px){body{overflow:auto}#wrap{height:auto;min-height:100%}#main{flex-direction:column}#stage{width:100%}#crewPanel{width:100%}#crewGrid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}#page{max-width:60%}}
 @media (max-width:600px){#wrap{padding:6px}h1 span{display:none}#stage{width:100%;border-radius:14px}#task{top:6px;right:6px}.page{padding:14px}}
 #nogl[hidden]{display:none}#nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:var(--paper)}
+.home-link{color:#472c20;font-weight:800;text-decoration:none;border:1px solid #b78f76;border-radius:10px;padding:.28rem .65rem;background:#fff8eb}
+.home-link:hover{background:#ffe6b5}
+.home-link:focus-visible{outline:3px solid #923d2b;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  #wrap{animation:game-reveal 320ms ease-out both}
+  @keyframes game-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
 <div id="wrap">
   <header>
     <h1>Sunny the Bunny <span>Goes to Camp</span></h1>
-    <div class="hr"><span id="chap">Ready to hop?</span><button id="mute" aria-pressed="false">Sound: on</button><button id="menuBtn">Chapters</button></div>
+    <div class="hr"><a class="home-link" id="story-home" href="./">Home</a><span id="chap">Ready to hop?</span><button id="mute" aria-pressed="false">Sound: on</button><button id="menuBtn">Chapters</button></div>
   </header>
   <div id="main"><div id="stageBox"><div id="stage">
     <canvas id="c"></canvas>
@@ -119,10 +126,9 @@ button.go:hover{background:#e84a5d}
     <div id="touch"><div><button data-k="left" aria-label="Walk left">◀</button><button data-k="right" aria-label="Walk right">▶</button></div><div><button class="sw" data-k="swap">Swap</button><button data-k="jump" aria-label="Jump">⤒</button></div></div>
     <div id="card" class="ov" hidden><div class="page" role="dialog" aria-live="polite"><small id="ck"></small><h2 id="ct"></h2><div id="cx"></div><button id="cb" class="go"></button><p class="hint">or press Space</p></div></div>
     <div id="title" class="ov"><div class="page">
-      <img class="cover" src="pages/p05.jpg" alt="Sunny the Bunny Goes to Camp book cover">
+      <img class="cover" src="pages/front-cover.jpg" alt="Sunny the Bunny Goes to Camp book cover">
       <p class="by">A game based on the picture book by Jaycee Dally &amp; Paige Bell</p>
       <div class="row"><button class="go" id="startBtn">Start the story</button><button id="contBtn" hidden>Continue</button></div>
-      <p class="hint"><a href="./#storybook" style="color:inherit">Back to the storybook</a></p>
       <div id="chList"></div>
       <p class="hint">Read each page of the book, then play it! ← → walk · Space jump / do things · C swap friend</p>
     </div></div>
@@ -722,12 +728,13 @@ $('#menuBtn').onclick=()=>{au();showTitle();};
 /* ---------- input ---------- */
 const KEYMAP={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',' ':'jump',ArrowUp:'jump',w:'jump',W:'jump'};
 addEventListener('keydown',e=>{const k=e.key;
- if((mode==='title'||mode==='dialog')&&(k==='Tab'||e.target.closest?.('a, button, input')))return;
- if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(k))e.preventDefault();au();
+ if(k==='Tab'||e.target.closest?.('#story-home'))return;
+ if((mode==='title'||mode==='dialog')&&e.target.closest?.('a, button, input'))return;
+ if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();au();
  if(mode==='dialog'){if((k===' '||k==='Enter')&&!e.repeat)closeCard();return;}
  if(mode==='title'){if((k===' '||k==='Enter')&&!e.repeat)(saveD.ch>0?$('#contBtn'):$('#startBtn')).click();return;}
  const m=KEYMAP[k];if(m){K[m]=1;if(m==='jump'&&!e.repeat)K.jumpPress=1;}
- if(k==='c'||k==='C'||k==='Tab')swapNext();if(/^[1-9]$/.test(k))swapTo(party[+k-1]);});
+ if(k==='c'||k==='C')swapNext();if(/^[1-9]$/.test(k))swapTo(party[+k-1]);});
 addEventListener('keyup',e=>{const m=KEYMAP[e.key];if(m)K[m]=0;});
 addEventListener('blur',()=>Object.keys(K).forEach(k=>K[k]=0));
 document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k;
