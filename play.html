@@ -30,6 +30,12 @@ button.go:hover{background:#e84a5d}
 #main{flex:1;display:flex;gap:12px;align-items:center;justify-content:center;min-height:0}
 #stageBox{display:flex;align-items:center;justify-content:center;min-height:0}
 #crewPanel{width:178px;flex:none;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 9px;overflow:auto;text-align:center}
+.start-actions{margin:0 0 12px}
+button.go.start-game{background:#c91936;color:#fff;font:800 clamp(17px,2vw,21px)/1.15 Nunito,system-ui,sans-serif;min-height:50px;padding:9px 18px;border-radius:16px;box-shadow:0 3px 0 var(--ink)}
+button.go.start-game:hover:not(:disabled){background:#ad122d}
+button.start-game:disabled{opacity:.65;cursor:wait}
+#crewStartBtn{display:block;width:100%;margin:0 0 13px}
+#crewStartBtn[hidden]{display:none}
 #crewPanel h3{font:400 24px/1 Chewy,cursive;color:var(--red);margin:0}
 #crewPanel small{font:800 12px Nunito;color:#8a6b5c}
 .ptip{font:800 11px/1.3 Nunito;color:#8a6b5c;margin:8px 0 0}
@@ -126,15 +132,15 @@ button.go:hover{background:#e84a5d}
     <div id="touch"><div><button data-k="left" aria-label="Walk left">◀</button><button data-k="right" aria-label="Walk right">▶</button></div><div><button class="sw" data-k="swap">Swap</button><button data-k="jump" aria-label="Jump">⤒</button></div></div>
     <div id="card" class="ov" hidden><div class="page" role="dialog" aria-live="polite"><small id="ck"></small><h2 id="ct"></h2><div id="cx"></div><button id="cb" class="go"></button><p class="hint">or press Space</p></div></div>
     <div id="title" class="ov"><div class="page">
+      <div class="row start-actions"><button type="button" class="go start-game" id="startBtn" disabled>Start game</button><button id="contBtn" hidden>Continue</button></div>
       <img class="cover" src="pages/front-cover.jpg" alt="Sunny the Bunny Goes to Camp book cover">
       <p class="by">A game based on the picture book by Jaycee Dally &amp; Paige Bell</p>
-      <div class="row"><button class="go" id="startBtn">Start the story</button><button id="contBtn" hidden>Continue</button></div>
       <div id="chList"></div>
       <p class="hint">Read each page of the book, then play it! ← → walk · Space jump / do things · C swap friend</p>
     </div></div>
     <div id="nogl" hidden><p>This game needs WebGL (3D graphics). Try opening it in Chrome, Edge, Safari or Firefox.</p></div>
   </div></div>
-  <aside id="crewPanel" aria-label="Camp Crew"><h3>Camp Crew</h3><small id="crewCount"></small><div id="crewGrid"></div><p class="ptip">Click a friend (or press C) to play as them</p></aside>
+  <aside id="crewPanel" aria-label="Camp Crew"><button type="button" class="go start-game" id="crewStartBtn" hidden>Start game</button><h3>Camp Crew</h3><small id="crewCount"></small><div id="crewGrid"></div><p class="ptip">Click a friend (or press C) to play as them</p></aside>
   </div>
   <div id="bar"><p class="keys"><kbd>←</kbd> <kbd>→</kbd> walk &nbsp; <kbd>Space</kbd> jump / do things &nbsp; <kbd>C</kbd> swap friend</p></div>
 </div>
@@ -489,7 +495,7 @@ function chapterDone(){const S=STORY[chapter];sfx.win();if(!followersManual)gath
 function startChapter(i){chapter=i;mode='play';modeUpd=null;hooks={};camFocus=null;followersManual=false;busy.clear();cnt={};partyFx=null;fade(false);setTask('');
  if(!party.includes(cur))cur='sunny';Object.values(actors).forEach(A=>{A.sitting=false;A.cheer=false;A.lockFace=false;A.root.visible=true;A.poseUntil=0;});
  P1.x=1.2;P1.y=0;P1.z=0;P1.vx=P1.vy=0;P1.dir=1;P1.ground=true;
- $('#toast').classList.remove('on');toastT=0;$('#title').hidden=true;$('#chap').textContent=`Chapter ${i+1} of ${CH.length}`;
+ $('#toast').classList.remove('on');toastT=0;$('#title').hidden=true;$('#crewStartBtn').hidden=true;$('#chap').textContent=`Chapter ${i+1} of ${CH.length}`;
  CH[i].b();placeParty();cam.x=Math.max(xmin+6.3,P1.x);renderCrew();save();}
 function defaultParty(i){party.length=0;party.push('sunny');for(let c=0;c<i;c++)party.push(...FR[c]);}
 
@@ -717,11 +723,12 @@ function ending(){sfx.win();const fr=party.filter(k=>k!=='sunny');$('#chap').tex
 /* ---------- title ---------- */
 function titleScene(){L=20;newWorld({sky:['#9fd2ef','#e4f3fb']});bounds(-10,10);gate(0);[-6,-4,5,7].forEach((x,i)=>tree(x,-3-(i%2)*1.5,1));npc('cardinal',-2.2,-0.8,{y:4.2,face:0.4});
  const s=actor('sunny');scene.add(s.root);party.forEach(k=>{if(k!=='sunny')actor(k).root.visible=false;});s.root.visible=true;clearAcc(s);P1.x=0;P1.y=0;P1.z=1.4;P1.dir=1;s.lockFace=true;s.face=0.25;camFocus={x:0,y:0.2};cam.x=0;}
-function showTitle(){mode='title';$('#page').hidden=true;modeUpd=null;$('#card').hidden=true;$('#title').hidden=false;$('#chap').textContent='Ready to hop?';setTask('');titleScene();
+function showTitle(){mode='title';$('#page').hidden=true;modeUpd=null;$('#card').hidden=true;$('#title').hidden=false;$('#startBtn').disabled=false;$('#crewStartBtn').hidden=false;$('#chap').textContent='Ready to hop?';setTask('');titleScene();
  const has=saveD.max>0||saveD.ch>0;$('#contBtn').hidden=!has;$('#contBtn').textContent=`Continue · Chapter ${saveD.ch+1}`;
  $('#chList').innerHTML=CH.map((c,i)=>`<button data-i="${i}" ${i>saveD.max?'disabled':''}>Chapter ${i+1}</button>`).join('');}
 $('#chList').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;au();const i=+b.dataset.i;defaultParty(i);cur='sunny';me().lockFace=false;startChapter(i);};
 $('#startBtn').onclick=()=>{au();party.length=0;party.push('sunny');cur='sunny';me().lockFace=false;startChapter(0);};
+$('#crewStartBtn').onclick=()=>$('#startBtn').click();
 $('#contBtn').onclick=()=>{au();party.length=0;party.push(...(saveD.party||['sunny']));cur='sunny';me().lockFace=false;startChapter(saveD.ch||0);};
 $('#menuBtn').onclick=()=>{au();showTitle();};
 
