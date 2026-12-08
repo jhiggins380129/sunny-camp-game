@@ -18,7 +18,7 @@ Along the way, find all 12 camp friends. Each friend you meet goes into the **Ca
 | --- | --- |
 | ← → (or A / D) | Walk |
 | Space (or ↑ / W) | Jump, and do the chapter's action (pass the ball, twirl, sing, pose) |
-| C (or Tab) | Swap to the next friend in your crew |
+| C | Swap to the next friend in your crew |
 | 1–9, or click a friend in the Camp Crew sidebar | Swap to a specific friend |
 | Space / Enter | Close a story card |
 
@@ -47,7 +47,7 @@ There's nothing to install.
 
 1. Download or clone this repository.
 2. Open `index.html` in Chrome, Edge, Firefox or Safari (double-click it).
-3. Click the cover or **Open the book & play**. Choose **Start the story** or continue from a saved chapter.
+3. Click the cover or **Open the book & play**. Use **Home** in the game header to return to the cover. Choose **Start the story** or continue from a saved chapter.
 
 The 3D library ([three.js](https://threejs.org), r128) is included in `lib/`, so the game also runs without an internet connection. With internet it also loads the Chewy and Nunito fonts from Google Fonts. Without internet it falls back to system fonts, and everything still works.
 
@@ -57,7 +57,7 @@ Your progress is saved in the browser. Click **Chapters** to jump to any chapter
 
 The game tells the story with the real pages of *Sunny the Bunny: Goes to Camp*. Each chapter opens on the matching page or pages of the book, more pages turn as you reach those moments in the story, and the current page stays in the bottom-left corner. Click it to read it again.
 
-The page images are in the `pages/` folder (`p05.jpg` is the cover, then `p06.jpg` to `p27.jpg` in story order, and `p28.jpg` is the endpapers). Which pages show in which chapter is set in the `STORY` block near the top of `index.html`.
+The page images are in the `pages/` folder (`front-cover.jpg` is the front cover, `p06.jpg` to `p27.jpg` follow in story order, and `p28.jpg` is the endpapers). Which pages show in which chapter is set in the `STORY` block near the top of `index.html`.
 
 ## Files
 
