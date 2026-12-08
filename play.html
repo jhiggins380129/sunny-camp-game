@@ -122,7 +122,7 @@ button.start-game:disabled{opacity:.65;cursor:wait}
     <h1>Sunny the Bunny <span>Goes to Camp</span></h1>
     <div class="hr"><a class="home-link" id="story-home" href="./">Home</a><span id="chap">Ready to hop?</span><button id="mute" aria-pressed="false">Sound: on</button><button id="menuBtn">Chapters</button></div>
   </header>
-  <div id="main"><div id="stageBox"><div id="stage">
+  <div id="main"><div id="stageBox"><div id="stage" tabindex="-1" aria-label="Sunny’s game area">
     <canvas id="c"></canvas>
     <div id="bubs"></div>
     <div id="task"></div>
@@ -377,7 +377,7 @@ let cardCb=null,prevMode='play';
 function card(o){if(mode!=='dialog')prevMode=mode;mode='dialog';const pgEl=$('#card .page');pgEl.classList.toggle('book',!!o.book);$('#ck').textContent=o.kicker||'';$('#ct').textContent=o.title||'';$('#cx').innerHTML=o.html||(o.text?`<p>${o.text}</p>`:'');$('#cb').textContent=o.btn||"Let's go!";$('#card').hidden=false;cardCb=o.cb||null;Object.keys(K).forEach(k=>K[k]=0);}
 function closeCard(){if(mode!=='dialog')return;$('#card').hidden=true;mode=prevMode==='dialog'?'play':prevMode;const cb=cardCb;cardCb=null;stage.focus?.();if(cb)cb();}
 $('#cb').onclick=()=>{au();closeCard();};
-$('#page').onclick=()=>{if(mode==='play'&&$('#page').dataset.n)showPages([+$('#page').dataset.n]);};
+$('#page').onclick=()=>{if(mode==='play'&&$('#page').dataset.n){const n=+$('#page').dataset.n;showPages(n===6?STORY[0].pg.intro:[n]);}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b)b.blur();});
 function fade(on){$('#fade').style.opacity=on?0.92:0;}
 
@@ -492,14 +492,14 @@ const beat=(k,cb)=>{const l=STORY[chapter].pg[k];if(l)showPages(l,{cb});else if(
 function intro(){const S=STORY[chapter];showPages(S.pg.intro,{how:S.how,last:"Let's play!"});}
 function chapterDone(){const S=STORY[chapter];sfx.win();if(!followersManual)gather(P1.x,true);partyDo('cheer',2.5);setTask('');const next=()=>{if(chapter<CH.length-1)startChapter(chapter+1);else ending();},btn=chapter<CH.length-1?'Next chapter':'The end';
  setTimeout(()=>{if(S.pg.end)showPages(S.pg.end,{kicker:`Chapter ${chapter+1} complete!`,last:btn,cb:next});else card({kicker:`Chapter ${chapter+1} complete!`,title:'',btn,cb:next});},900);}
-function startChapter(i){chapter=i;mode='play';modeUpd=null;hooks={};camFocus=null;followersManual=false;busy.clear();cnt={};partyFx=null;fade(false);setTask('');
+function startChapter(i,{readIntro=true}={}){chapter=i;mode='play';modeUpd=null;hooks={};camFocus=null;followersManual=false;busy.clear();cnt={};partyFx=null;fade(false);setTask('');
  if(!party.includes(cur))cur='sunny';Object.values(actors).forEach(A=>{A.sitting=false;A.cheer=false;A.lockFace=false;A.root.visible=true;A.poseUntil=0;});
  P1.x=1.2;P1.y=0;P1.z=0;P1.vx=P1.vy=0;P1.dir=1;P1.ground=true;
  $('#toast').classList.remove('on');toastT=0;$('#title').hidden=true;$('#crewStartBtn').hidden=true;$('#chap').textContent=`Chapter ${i+1} of ${CH.length}`;
- CH[i].b();placeParty();cam.x=Math.max(xmin+6.3,P1.x);renderCrew();save();}
+ CH[i].b(readIntro);placeParty();cam.x=Math.max(xmin+6.3,P1.x);renderCrew();save();}
 function defaultParty(i){party.length=0;party.push('sunny');for(let c=0;c<i;c++)party.push(...FR[c]);}
 
-function ch1(){L=27;newWorld({indoor:1,sky:['#fdf6ea','#fdf6ea']});bounds(0.6,26.3);
+function ch1(readIntro){L=27;newWorld({indoor:1,sky:['#fdf6ea','#fdf6ea']});bounds(0.6,26.3);
  B(world,[3.1,0.42,-1.5],[3.2,0.45,1.9],'#a8743f');B(world,[1.45,1.15,-1.5],[0.25,2.3,2],'#a8743f');B(world,[3.15,0.8,-1.5],[2.9,0.32,1.75],'#f4f1ec');B(world,[3.5,0.98,-1.5],[2.3,0.12,1.85],'#e5868f');P(world,SG,'#ffffff',[2.0,1.1,-1.5],[0.35,0.16,0.6]);
  const nmL=label('Sunny',{w:1.2,h:0.4,fg:'#e5868f'});nmL.position.set(1.6,1.75,-1.5);nmL.rotation.y=Math.PI/2;world.add(nmL);plat(1.7,4.6,1.04);
  B(world,[6.5,3.7,-3.15],[2.2,1.8,0.1],'#cfe9f2');[[6.5,3.7,2.3,0.12],[6.5,4.6,2.3,0.12],[6.5,2.8,2.3,0.12]].forEach(([x,y,w,h])=>B(world,[x,y,-3.1],[w,h,0.12],'#3a2620',0));B(world,[6.5,3.7,-3.1],[0.1,1.8,0.12],'#3a2620',0);
@@ -517,7 +517,7 @@ function ch1(){L=27;newWorld({indoor:1,sky:['#fdf6ea','#fdf6ea']});bounds(0.6,26
  item('cupcake',9,1.8,got('My red velvet cupcake!'));item('book',14.2,2.5,got('A good book for camp.'));
  item('lunchbox',18.5,1.38,got('My lunch box!'));item('carrots',19.5,1.4,got('Carrots!'));item('beets',20.5,1.4,got('And beets!'));
  trig(24,0.8,()=>{setTask('');say(mom.A,'Time for camp, Sunny!',2.5);cut(2.6,(t)=>{mom.A.root.position.x=24.8-t*0.4;mom.A.face=-1.2;partyDo('hug',0.2);animA(mom.A,0.016,{hug:1});},()=>{say(me(),'Bye Mom! Bye Dad!',2);chapterDone('Mom gives Sunny a big hug. It\'s the first day of camp! Sunny waves goodbye and lets out a little sigh.');});},{need:()=>cnt.packed>=5,msg:'Pack all 5 things first!'});
- intro();}
+ if(readIntro)intro();else thumb(STORY[0].pg.intro[0]);}
 
 function ch2(){L=68;newWorld({sky:['#9fd2ef','#e4f3fb']});bounds(0.6,11.3);
  const bus=G(world,[8.4,0,-0.6]);B(bus,[0,1.45,0],[5.2,2.1,2.2],'#f4c430');B(bus,[0,0.5,0],[5.3,0.25,2.25],'#2b201d',0);[-1.8,-0.9,0,0.9].forEach(dx=>B(bus,[dx,1.85,1.11],[0.7,0.6,0.04],'#cfe9f2',0.03));B(bus,[2.0,1.35,1.11],[0.7,1.5,0.04],'#cfe9f2',0.03);
@@ -727,8 +727,16 @@ function showTitle(){mode='title';$('#page').hidden=true;modeUpd=null;$('#card')
  const has=saveD.max>0||saveD.ch>0;$('#contBtn').hidden=!has;$('#contBtn').textContent=`Continue · Chapter ${saveD.ch+1}`;
  $('#chList').innerHTML=CH.map((c,i)=>`<button data-i="${i}" ${i>saveD.max?'disabled':''}>Chapter ${i+1}</button>`).join('');}
 $('#chList').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;au();const i=+b.dataset.i;defaultParty(i);cur='sunny';me().lockFace=false;startChapter(i);};
-$('#startBtn').onclick=()=>{au();party.length=0;party.push('sunny');cur='sunny';me().lockFace=false;startChapter(0);};
-$('#crewStartBtn').onclick=()=>$('#startBtn').click();
+function startGame(){
+  if(mode!=='title')return;
+  au();
+  defaultParty(0);
+  cur='sunny';
+  startChapter(0,{readIntro:false});
+  stage.focus();
+}
+$('#startBtn').onclick=startGame;
+$('#crewStartBtn').onclick=startGame;
 $('#contBtn').onclick=()=>{au();party.length=0;party.push(...(saveD.party||['sunny']));cur='sunny';me().lockFace=false;startChapter(saveD.ch||0);};
 $('#menuBtn').onclick=()=>{au();showTitle();};
 
