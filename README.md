@@ -47,7 +47,7 @@ There's nothing to install.
 
 1. Download or clone this repository.
 2. Open `index.html` in Chrome, Edge, Firefox or Safari (double-click it).
-3. Click **Open the storybook**, then **Play the game**. Choose **Start the story** or continue from a saved chapter.
+3. Click the cover or **Open the book & play**. Choose **Start the story** or continue from a saved chapter.
 
 The 3D library ([three.js](https://threejs.org), r128) is included in `lib/`, so the game also runs without an internet connection. With internet it also loads the Chewy and Nunito fonts from Google Fonts. Without internet it falls back to system fonts, and everything still works.
 
