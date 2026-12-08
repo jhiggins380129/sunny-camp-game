@@ -83,7 +83,29 @@ main { width: min(100%, 32rem); text-align: center; }
 summary { cursor: pointer; width: fit-content; margin: auto; text-decoration: underline; text-underline-offset: .15em; }
 .about-copy { max-width: 25rem; margin: .75rem auto 0; }
 .about-copy p { margin: .55rem 0; }
-.about a { color: #8a1830; }
+.about-copy {
+  padding: clamp(1rem, 4vw, 1.6rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 16px 12px 18px 13px;
+  box-shadow: 3px 4px 0 #796456;
+  background: var(--paper);
+  text-align: left;
+}
+.about-copy h2 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.2; }
+.about-copy h2:not(:first-child) { margin-top: 1.2rem; }
+.buy-link {
+  display: inline-block;
+  margin: .8rem auto 0;
+  padding: .4rem .82rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px 12px 9px 12px;
+  background: #f8d57b;
+  color: var(--ink);
+  font-weight: 800;
+  text-underline-offset: .16em;
+}
+.buy-link:hover { background: #f5c756; }
+.buy-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) {
   .cover { transition: none; }
   .opening .book, .opening .cover { animation: none; }
@@ -101,13 +123,16 @@ summary { cursor: pointer; width: fit-content; margin: auto; text-decoration: un
     <span class="play">Open the book &amp; play</span>
   </a>
   <details class="about" id="storybook">
-    <summary>About the book &amp; game</summary>
+    <summary>About the authors &amp; game</summary>
     <div class="about-copy">
-      <p>In Jace Higgins and Paige Bekish’s 2020 picture book, Sunny heads to her first sleepaway camp and finds the courage to try new things.</p>
-      <p>Jaycee Dally’s game brings the original illustrations into ten playable chapters. Read a page, then hop into the scene as Sunny.</p>
-      <p><a href="https://www.netgalley.com/catalog/book/191356">Explore the original book</a></p>
+      <h2>About the authors</h2>
+      <p>Jaycee Higgins, credited on the book as Jace Higgins, and Paige Bekish were both 16 when they wrote <em>Sunny the Bunny Goes to Camp</em>. Published in 2020, their picture book follows Sunny as she heads to her first sleepaway camp, misses home, and discovers how much fun it can be to try something new.</p>
+      <h2>From picture book to game</h2>
+      <p>The game celebrates the book’s fifth anniversary. Now, 80,000 copies later, young readers can hop into Sunny’s story themselves.</p>
+      <p>Designed for the same young audience as the picture book, the game pairs the original illustrated pages with short, playable chapters. Kids can read a page on their own or with a grown-up, then take a turn as Sunny.</p>
     </div>
   </details>
+  <a class="buy-link" href="https://www.barnesandnoble.com/w/sunny-the-bunny-jace-higgins/1136082089?ean=9781626347380" target="_blank" rel="noopener noreferrer">Find the hardcover at Barnes &amp; Noble</a>
 </main>
 <script>
 const openBook = document.getElementById('open-book');
