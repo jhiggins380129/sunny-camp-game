@@ -47,7 +47,7 @@ There's nothing to install.
 
 1. Download or clone this repository.
 2. Open `index.html` in Chrome, Edge, Firefox or Safari (double-click it).
-3. Click **Start the story**.
+3. Click **Open the storybook**, then **Play the game**. Choose **Start the story** or continue from a saved chapter.
 
 The 3D library ([three.js](https://threejs.org), r128) is included in `lib/`, so the game also runs without an internet connection. With internet it also loads the Chewy and Nunito fonts from Google Fonts. Without internet it falls back to system fonts, and everything still works.
 
@@ -61,7 +61,8 @@ The page images are in the `pages/` folder (`p05.jpg` is the cover, then `p06.jp
 
 ## Files
 
-- `index.html`: the whole game (HTML, CSS and JavaScript)
+- `index.html`: the storybook portfolio homepage
+- `play.html`: the game (HTML, CSS and JavaScript)
 - `pages/`: the book's pages, shown as you play
 - `lib/three.min.js`: the three.js 3D library (MIT license, see `lib/three-LICENSE.txt`)
 - `AGENTS.md`: notes for AI coding agents working on the code
@@ -70,3 +71,7 @@ The page images are in the `pages/` folder (`p05.jpg` is the cover, then `p06.jp
 ## Credits
 
 Story, characters and settings are from *Sunny the Bunny: Goes to Camp* by Jace Higgins & Paige Bekish (Greenleaf Book Group / River Grove Books, 2020). All text and story in the game come from the book's own pages. The 3D models are built in code from simple shapes, based on the book's illustrations.
+
+## Publish the site
+
+Upload the contents of this branch to a static host. Keep `index.html`, `play.html`, `pages/`, and `lib/` together at the site root. For the existing GitHub Pages site, merge this branch into the publishing branch. The homepage opens at the same public URL, and the game is also available at `play.html`.
